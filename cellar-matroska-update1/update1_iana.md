@@ -7,6 +7,7 @@ The Change Controller for the these new entries is the IETF.
 
 Codec ID | Track Type | Description            | Reference
 --------:|:----------:|:-----------------------|:------------------------------
+A_AC4 | 2 | Digital Audio Compression AC-4 | This document, (#a-ac4)
 A_MPC | 2 | MPC (musepack) SV8 | This document, (#a-mpc)
 Table: Additional "Matroska Codec IDs" Registry Values{#codec-id-registry-table}
 

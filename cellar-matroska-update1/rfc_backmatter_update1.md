@@ -2,6 +2,16 @@
 
 {backmatter}
 
+<reference anchor="ETSI-TS103-190-1" target="https://www.etsi.org/deliver/etsi_ts/103100_103199/10319001/01.04.01_60/ts_10319001v010401p.pdf">
+  <front>
+    <title>Digital Audio Compression (AC-4) Standard; Part 1: Channel based coding</title>
+    <author>
+      <organization>European Telecommunications Standards Institute</organization>
+    </author>
+    <date month="July" year="2025" />
+  </front>
+</reference>
+
 <reference anchor="IANAEltIDs" target="https://www.iana.org/assignments/matroska/matroska.xhtml#matroska-element-ids">
   <front>
     <title>Matroska Element IDs</title>
