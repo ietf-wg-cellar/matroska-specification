@@ -7,6 +7,7 @@ submissiontype = "IETF"
 workgroup = "cellar"
 date = @BUILD_DATE@
 keyword = ["binary","storage","matroska","ebml"]
+updates = [9559]
 
 [seriesInfo]
 name = "Internet-Draft"
@@ -38,7 +39,7 @@ fullname="Dave Rice"
 
 .# Abstract
 
-This document defines additions to the Matroska multimedia container version 4.
+This document defines additions to the Matroska multimedia container version 4 defined in RFC 9559.
 
 {mainmatter}
 
