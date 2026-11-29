@@ -13,7 +13,6 @@ an optional Reference to a document describing the Element ID.
 The Name corresponds to the value stored in the `TagName` element.
 The Name is limited to Latin capital letters, numbers, and the underscore
 character '\_', and it cannot start with the underscore character, as specified in (#tagname-formatting).
-The Name must not start with the underscore character '\_'.
 
 The Type indicates the element in which the tag value is stored.
 There can be three values for the Type:
