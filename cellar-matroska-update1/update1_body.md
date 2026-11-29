@@ -30,12 +30,10 @@ A new attribute is added to the list of `<EBMLSchema>` attributes found in [@?RF
 
 Within an EBML Schema, the XPath of the new `@added` attribute is `/EBMLSchema/@added`.
 
-`added` is a non-negative integer expressing the date when a given element was added to the EBML Schema of an EBML `DocType`.
-The value is in the form "YYYYMMDD" where YYYY represents the year similar to the `date-fullyear` in [@!RFC3339, section 5.6],
-"MM" represents the month similar to the `date-month` in [@!RFC3339, section 5.6],
-and "DD" represents the month similar to the `date-mday` in [@!RFC3339, section 5.6].
-
-The "-" separator is not included for easier comparison in XSLT.
+`added` is the date when a given element was added to the EBML Schema of an EBML `DocType`.
+The value is in the form "YYYY-MM-DD" where YYYY represents the year,
+"MM" represents the month, and "DD" represents the day.
+The value is similar to the `full-date` of the ABNF definition in [@!RFC3339, section 5.6].
 
 The syntax of the `added` values is defined using this ABNF [@!RFC5234]:
 
@@ -44,8 +42,9 @@ date-fullyear   = 4DIGIT
 date-month      = 2DIGIT  ; 01-12
 date-mday       = 2DIGIT  ; 01-28, 01-29, 01-30, 01-31 based on
                           ; month/year
+full-date       = date-fullyear "-" date-month "-" date-mday
 
-added           = date-fullyear date-month date-mday
+added           = full-date
 ```
 
 The `added` attribute is **OPTIONAL** within the `<EBMLSchema>` Element and the EBML Element text definition.
