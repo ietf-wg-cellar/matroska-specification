@@ -116,10 +116,10 @@
         </xs:restriction>
       </xs:simpleType>
     </xs:attribute>
-    <xs:attribute name="added" default="0">
+    <xs:attribute name="added">
       <xs:simpleType>
-        <xs:restriction base="xs:integer">
-          <xs:minInclusive value="0"/>
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"/>
         </xs:restriction>
       </xs:simpleType>
     </xs:attribute>
@@ -148,8 +148,6 @@
     </xs:sequence>
     <xs:attribute name="label"/>
     <xs:attribute name="value" use="required"/>
-    <xs:attribute name="minver"/>
-    <xs:attribute name="maxver"/>
     <xs:attribute name="update">
       <xs:simpleType>
         <xs:restriction base="xs:integer">
@@ -193,6 +191,8 @@
               <xs:enumeration value="default"/>
               <xs:enumeration value="minver"/>
               <xs:enumeration value="maxver"/>
+              <xs:enumeration value="update"/>
+              <xs:enumeration value="added"/>
             </xs:restriction>
           </xs:simpleType>
         </xs:attribute>
