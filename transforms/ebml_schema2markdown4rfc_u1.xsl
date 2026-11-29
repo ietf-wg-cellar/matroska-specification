@@ -120,6 +120,11 @@
       <xsl:value-of select="@update"/>
       <xsl:text>&#xa;&#xa;</xsl:text>
     </xsl:if>
+    <xsl:if test="@added">
+      <xsl:text>added:&#xa;: </xsl:text>
+      <xsl:value-of select="@added"/>
+      <xsl:text>&#xa;&#xa;</xsl:text>
+    </xsl:if>
 
     <xsl:for-each select="ebml:documentation[@purpose='definition']">
       <xsl:text>definition:&#xa;: </xsl:text>
