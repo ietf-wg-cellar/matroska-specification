@@ -7,7 +7,7 @@ submissiontype = "IETF"
 workgroup = "cellar"
 date = @BUILD_DATE@
 keyword = ["binary","storage","matroska","ebml"]
-updates = [9559]
+updates = [8794, 9559]
 
 [seriesInfo]
 name = "Internet-Draft"
@@ -41,6 +41,8 @@ fullname="Dave Rice"
 
 This document defines additions to the Matroska multimedia container version 4 defined in RFC 9559.
 
+This document also updates RFC 8794 to with some additions in the EBML Schema to allow versioning element additions.
+
 {mainmatter}
 
 # Introduction
@@ -53,8 +55,9 @@ as well as chapters and tags.
 This document is an update to [@!RFC9559].
 It only covers the Matroska elements and features with a `minver` attribute value of "4"
 combined with an `update` attribute value of "1".
-<!-- These new EBML Schema attributes are defined in [@?I-D.ietf-cellar-ebml-update1]. -->
 Matroska versions 1 to 4 without an `update` attribute set are covered in [@!RFC9559].
+
+This document also updates [@!RFC8794] with additions of attributes to the EBML Schema.
 
 # Notation and Conventions
 
