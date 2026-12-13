@@ -1424,9 +1424,10 @@ For more detailed information, see (#chapters).</documentation>
   <element name="EditionString" path="\Segment\Chapters\EditionEntry\EditionDisplay\EditionString" id="0x4521" type="utf-8" minver="4" minOccurs="1" maxOccurs="1" update="1" added="20220522">
     <documentation lang="en" purpose="definition">Contains the string to use as the edition name.</documentation>
   </element>
-  <element name="EditionLanguageIETF" path="\Segment\Chapters\EditionEntry\EditionDisplay\EditionLanguageIETF" id="0x45E4" type="string" minver="4" update="1" added="20220522">
+  <element name="EditionLanguageBCP47" path="\Segment\Chapters\EditionEntry\EditionDisplay\EditionLanguageBCP47" id="0x45E4" type="string" minver="4" update="1" added="20220522">
     <documentation lang="en" purpose="definition">One language corresponding to the EditionString,
 in the form defined in [@!RFC5646]; see [@!RFC9559, Section 12] on language codes.</documentation>
+    <extension type="libmatroska" cppname="EditionLanguageIETF"/>
   </element>
   <element name="ChapterAtom" path="\Segment\Chapters\EditionEntry\+ChapterAtom" id="0xB6" type="master" minOccurs="1" recursive="1">
     <documentation lang="en" purpose="definition">Contains the atom information to use as the chapter atom (applies to all tracks).</documentation>
