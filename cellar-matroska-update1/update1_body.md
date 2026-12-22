@@ -1,3 +1,60 @@
+# Updates to RFC 8794
+
+As this document adds a new EBML type in (#new-rational-ebml-type),
+the text in [@!RFC8794, section 11.1.6.9] needs to be updated to include that new type
+and allow EBML version 2 to be used.
+This specification makes the following update:
+
+- [@!RFC8794, section 11.1.6.9] (add "rational" type)
+
+OLD:
+
+>   The type MUST be set to one of the following values: "integer"
+>   (signed integer), "uinteger" (unsigned integer), "float", "string",
+>   "date", "utf-8", "master", or "binary".
+
+NEW:
+
+>   The type MUST be set to one of the following values: "integer"
+>   (signed integer), "uinteger" (unsigned integer), "float", "string",
+>   "date", "utf-8", "master", "binary", or "rational".
+
+- [@!RFC8794, section 11.1.6.6] (allow rational range)
+
+OLD:
+
+>   A numerical range for EBML Elements that are of numerical types
+>   (Unsigned Integer, Signed Integer, Float, and Date).  If specified,
+
+NEW:
+
+>   A numerical range for EBML Elements that are of numerical types
+>   (Unsigned Integer, Signed Integer, Float, Date, and Rational).  If specified,
+
+- [@!RFC8794, section 11.1.6.6.1] (allow rational range)
+
+OLD:
+
+>   The "range" attribute MUST only be used with EBML Elements that are
+>   either signed integer, unsigned integer, float, or date.  The
+
+NEW:
+
+>   The "range" attribute MUST only be used with EBML Elements that are
+>   either signed integer, unsigned integer, float, date, or rational.  The
+
+- [@!RFC8794, section 11.2.3] (allow EBML version 2)
+
+OLD:
+
+>   range:    1
+
+NEW:
+
+>   range:    1-2
+
+
+
 # EBML Schema Additions
 
 This document adds attributes to the EBML Schema defined in [@!RFC8794, section 11.1].
@@ -79,6 +136,80 @@ The format of the value is the same as the `added` attribute in (#added-attribut
 The `added` attribute is **OPTIONAL** within the `<enum>` Element and the enum text definition.
 If the `added` attribute is not present the enum value is considered to have always
 been present in `minver` [@!RFC8794, section 11.1.6.13] version of the enum it's defined for.
+
+
+## New Rational EBML Type
+
+This document adds a type to store signed rational numbers to the EBML types listed in [@!RFC8794, section 7].
+A rational number consists of a numerator and a denominator.
+
+To define an EBML Rational element using the EBML Schema
+the `type` attribute defined in [@!RFC8794, section 11.1.6.9] **MUST** be set to `rational`.
+
+A Rational EBML value is the concatenation of a size octet, an unsigned numerator value and an unsigned denominator value.
+
+The first octet represents the size of the numerator and the sign of the rational value.
+The size of the denominator is the size the EBML Element minus the size of the denominator and minus 1.
+The sum of numerator size plus the size of the numerator itself **MUST** be less or equal to the size of the EBML Rational Element.
+
+The size of the numerator and denominator **MUST** be between 0 octet included and 8 octets included.
+When the size of the numerator is 0, the value of the numerator is 1.
+When the size of the denominator is 0, the value of the denominator is 1.
+An EBML Rational Element with a zero-octet length represent a rational number of 1.
+
+The length of an EBML Rational Element **MUST** be between 1 octet included and 17 octet included.
+
+The sign of the rational value is coded in the first and most significant bit of the first octet.
+If the rational value is negative, the first bit of the numerator size is set to 1.
+The size of the numerator is coded in the last four bits of the octet.
+
+The bits of the first octet can be read as in the figure below, with bit 0 the most significant bit:
+
+```
+  0               
+  0 1 2 3 4 5 6 7 
+ +-+-+-+-+-+-+-+-+
+ |S| Res | numer |
+ |i| erv | ator  |
+ |g| ed  |       |
+ |n|     | size  |
+ +-+-+-+-+-+-+-+-+
+```
+Figure: EBML Rational First Octet Layout
+
+Bits 1, 2, and 3 are RESERVED.
+
+### Textual expression of rational values
+
+When a rational value is represented textually in an EBML Schema, such as within a `default` or `range` value,
+the value **MUST** be expressed as an optional negative sign "-" character,
+followed by the numerator integer value, 
+followed by the "/" character, 
+and ending with the denominator integer value.
+
+An undefined numerator or denominator value in a `range` is expressed with the "x" character.
+For example "x/0".
+
+The syntax of a textual rational value is defined using this Augmented Backus-Naur Form (ABNF) [@!RFC5234] notation:
+
+```abnf
+textual_rational   = [sign] numerator "/" denominator
+sign               = "-"
+numerator          = 1*DIGIT / "x"
+denominator        = 1*DIGIT / "x"
+```
+
+
+## EBML Version 2
+
+As a EBML Rational Number cannot be parsed by EBML Version "1" readers, version "2" of EBML is added in this document.
+
+When an EBML Rational Element is used, the value of the `EBMLReadVersion` **MUST** be at least "2".
+
+When EBML Rational Elements are used but all of them are optional, i.e., `minOccurs` is not set or set to zero,
+it means the EBML stream can be read without these elements.
+In that case the `EBMLReadVersion` can be set to "1" or omitted. Otherwise the `EBMLReadVersion` **MUST** be at least "2".
+
 
 # EBML Schema Values
 
