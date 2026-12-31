@@ -73,7 +73,7 @@ A new attribute is added to the list of `<enum>` attributes found in [@?RFC8794,
 
 Within an EBML Schema, the XPath of the new `@added` attribute is `/EBMLSchema/element/restriction/enum/@added`.
 
-The value of the `added` attribute is a non-negative integer expressing the date when a given enum value was added to the EBML Schema of an EBML `DocType`.
+`added` is the date when a given enum value was added to the EBML Schema of an EBML `DocType`.
 The format of the value is the same as the `added` attribute in (#added-attribute).
 
 The `added` attribute is **OPTIONAL** within the `<enum>` Element and the enum text definition.
