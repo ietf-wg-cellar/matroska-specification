@@ -86,6 +86,7 @@
           <xs:enumeration value="utf-8"/>
           <xs:enumeration value="master"/>
           <xs:enumeration value="binary"/>
+          <xs:enumeration value="rational"/>
         </xs:restriction>
       </xs:simpleType>
     </xs:attribute>
